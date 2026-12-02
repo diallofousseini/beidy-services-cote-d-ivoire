@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Logo } from './Logo';
-import { Phone, Mail, MapPin, Send, MessageSquare, CheckCircle2, ShieldCheck, ChevronRight, Navigation, FileText } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageSquare, CheckCircle2, ChevronRight } from 'lucide-react';
 
 interface ContactFooterProps {
   preFilledData?: { service: string; location: string; message: string; subject?: string } | null;
@@ -10,7 +10,6 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ preFilledData }) =
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    phone: '',
     service: preFilledData?.service || 'BTP et Gros Œuvre',
     location: preFilledData?.location || 'Abidjan - Cocody / Abatta',
     subject: preFilledData?.subject || '',
@@ -43,10 +42,9 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ preFilledData }) =
           "Accept": "application/json"
         },
         body: JSON.stringify({
-          _subject: `Contact Client Site Web - ${formData.fullName}`,
+          _subject: `Contact Client Site Web - ${formData.fullName}${formData.subject ? ` (${formData.subject})` : ''}`,
           Nom_et_Prenom: formData.fullName,
           Email_Client: formData.email,
-          Telephone: formData.phone,
           Service: formData.service,
           Objet: formData.subject || 'Demande via Formulaire',
           Message: formData.message
@@ -85,21 +83,20 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ preFilledData }) =
           {/* 2-Column Responsive Layout : Formulaire en 1er (Priorité Contact & Devis) et Carte en 2nd */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
             
-            {/* Colonne 1 : Formulaire de Contact & Devis Direct (Priorité UX) */}
+            {/* Colonne 1 : Formulaire de Contact Épuré */}
             <div
               id="contact-form"
-              className="scroll-mt-24 sm:scroll-mt-28 bg-gray-50/90 p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-lg flex flex-col justify-between"
+              className="scroll-mt-24 sm:scroll-mt-28 bg-white py-2 flex flex-col justify-center text-left"
             >
-              <div className="mb-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2563EB] bg-blue-50 px-3 py-1 rounded-full mb-2">
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Devis Rapide & Contact Direct</span>
-                </span>
-                <h3 className="text-xl sm:text-2xl font-black font-serif-heading text-gray-900">
-                  Formulaire de Demande
+              <div className="mb-6 text-left">
+                <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[#2288A8] mb-4">
+                  ECRIVEZ NOUS
                 </h3>
-                <p className="text-xs text-gray-500 mt-1">
-                  Remplissez vos informations ci-dessous. Notre équipe technique vous répond sous 24h.
+                <p className="text-sm sm:text-base text-[#555555] leading-relaxed mb-3">
+                  Vous avez une mission à nous confier ou vous souhaitez simplement obtenir des informations complémentaires ?
+                </p>
+                <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
+                  Prenez contact avec BEIDY SERVICES CÔTE D'IVOIRE en remplissant le formulaire de contact ci-dessous, nous serons heureux de vous répondre.
                 </p>
               </div>
 
@@ -116,98 +113,69 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ preFilledData }) =
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="block text-xs font-bold text-[#2563EB] hover:underline mx-auto mt-4"
+                    className="block text-xs font-bold text-[#2288A8] hover:underline mx-auto mt-4"
                   >
                     Envoyer un autre message
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 my-auto">
-                  {/* Nom & Prénom */}
-                  <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Nom & Prénom *
-                    </label>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Ligne 1 : 2 colonnes égales sur desktop, empilées sur mobile */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <input
                       id="contact-fullname"
                       type="text"
                       required
-                      placeholder="Votre nom et prénom"
+                      aria-label="Votre Nom"
+                      placeholder="Votre Nom"
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E9D62] focus:border-[#2E9D62] bg-white text-gray-900 transition-all"
+                      className="w-full px-4 py-3.5 bg-[#EBEBEB] border-0 rounded-sm text-sm text-gray-900 placeholder:text-[#666666] focus:outline-none focus:ring-2 focus:ring-[#2288A8]/40 transition-all"
+                    />
+                    <input
+                      type="email"
+                      required
+                      aria-label="Votre Adresse e-mail"
+                      placeholder="Votre Adresse e-mail"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 py-3.5 bg-[#EBEBEB] border-0 rounded-sm text-sm text-gray-900 placeholder:text-[#666666] focus:outline-none focus:ring-2 focus:ring-[#2288A8]/40 transition-all"
                     />
                   </div>
 
-                  {/* 2 cols: Téléphone & Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                        Téléphone *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="+225 07 07 17 25 96"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E9D62] focus:border-[#2E9D62] bg-white text-gray-900 transition-all"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                        Email *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="votre.email@exemple.ci"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E9D62] focus:border-[#2E9D62] bg-white text-gray-900 transition-all"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Objet */}
+                  {/* Ligne 2 : Objet (pleine largeur) */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Objet / Prestation concernée *
-                    </label>
                     <input
                       type="text"
                       required
-                      placeholder="Ex: Devis Forage d'eau potable, BTP villa..."
+                      aria-label="Objet"
+                      placeholder="Objet"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E9D62] focus:border-[#2E9D62] bg-white text-gray-900 transition-all"
+                      className="w-full px-4 py-3.5 bg-[#EBEBEB] border-0 rounded-sm text-sm text-gray-900 placeholder:text-[#666666] focus:outline-none focus:ring-2 focus:ring-[#2288A8]/40 transition-all"
                     />
                   </div>
 
-                  {/* Message */}
+                  {/* Ligne 3 : Message (pleine largeur, ~150px) */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Message / Détails de votre projet *
-                    </label>
                     <textarea
-                      rows={3}
                       required
-                      placeholder="Précisez vos besoins, localisation du chantier, superficie..."
+                      aria-label="Votre Message"
+                      placeholder="Votre Message"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E9D62] focus:border-[#2E9D62] bg-white text-gray-900 transition-all"
+                      className="w-full min-h-[150px] px-4 py-3.5 bg-[#EBEBEB] border-0 rounded-sm text-sm text-gray-900 placeholder:text-[#666666] focus:outline-none focus:ring-2 focus:ring-[#2288A8]/40 transition-all resize-y"
                     />
                   </div>
 
-                  {/* Bouton Envoyer */}
-                  <div className="pt-2">
+                  {/* Ligne 4 : Bouton Envoyer */}
+                  <div className="pt-1">
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-blue-400 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-base transform hover:-translate-y-0.5 active:translate-y-0"
+                      className="w-full sm:w-auto px-8 py-3 bg-[#2288A8] hover:bg-[#1B6F8A] disabled:opacity-60 text-white font-semibold text-sm rounded-sm transition-colors cursor-pointer"
                     >
-                      <Send className="w-5 h-5 text-blue-200" />
-                      <span>{isSubmitting ? 'Envoi en cours...' : 'Envoyer ma demande'}</span>
+                      {isSubmitting ? 'Envoi en cours...' : 'Envoyer'}
                     </button>
                   </div>
                 </form>
