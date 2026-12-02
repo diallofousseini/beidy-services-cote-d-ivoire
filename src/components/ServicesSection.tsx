@@ -123,13 +123,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight mb-4 font-serif-heading">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight font-serif-heading">
             Nos Domaines d'Expertise
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-            BEIDY SERVICES COTE D'IVOIRE vous offre des prestations clé en main dans trois secteurs stratégiques pour le développement des infrastructures et le bien-être des populations.
-          </p>
         </div>
 
         {/* 3 Columns Grid */}
