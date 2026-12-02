@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'ITC Avant Garde Gothic', 'ITC Avant Garde', 'Avant Garde', 'TeXGyreAdventor', 'Century Gothic', 'Outfit', system-ui, sans-serif;
+  --font-serif: 'ITC Avant Garde Gothic', 'ITC Avant Garde', 'Avant Garde', 'TeXGyreAdventor', 'Century Gothic', 'Outfit', sans-serif;
+}
+
 @layer base {
   :root {
-    --font-sans: 'Outfit', 'Century Gothic', 'ITC Avant Garde Gothic', 'Avant Garde', system-ui, sans-serif;
-    --font-serif: 'Outfit', 'Century Gothic', 'ITC Avant Garde Gothic', 'Avant Garde', sans-serif;
-    --font-stencil: 'Outfit', sans-serif;
+    --font-sans: 'ITC Avant Garde Gothic', 'ITC Avant Garde', 'Avant Garde', 'TeXGyreAdventor', 'Century Gothic', 'Outfit', system-ui, sans-serif;
+    --font-serif: 'ITC Avant Garde Gothic', 'ITC Avant Garde', 'Avant Garde', 'TeXGyreAdventor', 'Century Gothic', 'Outfit', sans-serif;
+    --font-stencil: 'ITC Avant Garde Gothic', 'ITC Avant Garde', 'Avant Garde', 'TeXGyreAdventor', 'Century Gothic', 'Outfit', sans-serif;
     
     /* Brand palette extracted directly from company logo and posters */
     --color-emerald: #2E9D62;

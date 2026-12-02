@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-import { Building2, Droplets, Package, ArrowRight, CheckCircle2, ShieldCheck, FileText, X } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, FileText, X } from 'lucide-react';
 
 const btpImg = '/images/domaines_expertises/Btp.jpg';
 const forageImg = '/images/domaines_expertises/forage.jpeg';
 const importExportImg = '/images/domaines_expertises/import-eport.jpg';
+const btpIcon = '/images/domaines_expertises/icon-btp.png';
+const forageIcon = '/images/domaines_expertises/icon-forage.png';
+const importExportIcon = '/images/domaines_expertises/icon-import-export.png';
 
 interface ServiceItem {
   id: string;
@@ -12,7 +15,6 @@ interface ServiceItem {
   subtitle: string;
   icon: React.ReactNode;
   image: string;
-  badge: string;
   description: string;
   highlights: string[];
   subServices: string[];
@@ -32,9 +34,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
       category: 'btp',
       title: 'BTP & Gros Œuvre',
       subtitle: 'Infrastructures, Bâtiments Résidentiels & Professionnels',
-      icon: <Building2 className="w-7 h-7 text-[#2E9D62]" />,
+      icon: <img src={btpIcon} alt="Icône BTP & Gros Œuvre" className="w-8 h-8 object-contain" />,
       image: btpImg,
-      badge: 'Solide & Certifié',
       description:
         'BEIDY SERVICES COTE D\'IVOIRE assure la réalisation complète de vos ouvrages civils, des études topographiques et géotechniques jusqu\'aux finitions. Bâtissons vos projets sur des fondations inébranlables.',
       highlights: [
@@ -62,9 +63,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
       category: 'forage',
       title: 'Forage d\'Eau Potable',
       subtitle: 'Exploration, Forages Clés en Main & Pompage',
-      icon: <Droplets className="w-7 h-7 text-[#2563EB]" />,
+      icon: <img src={forageIcon} alt="Icône Forage d'Eau Potable" className="w-8 h-8 object-contain" />,
       image: forageImg,
-      badge: 'Autonomie 100% Garantie',
       description:
         'Dites adieu aux coupures et pénuries d\'eau. Nos équipes spécialisées réalisent des forages d\'eau profonds et sécurisés pour les particuliers, les exploitations agricoles, les usines et les collectivités.',
       highlights: [
@@ -92,9 +92,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
       category: 'import-export',
       title: 'Import-Export & Négoce',
       subtitle: 'Matériaux BTP, Équipements Lourds & Logistique',
-      icon: <Package className="w-7 h-7 text-[#2E9D62]" />,
+      icon: <img src={importExportIcon} alt="Icône Import-Export & Négoce" className="w-8 h-8 object-contain" />,
       image: importExportImg,
-      badge: 'Approvisionnement International',
       description:
         'BEIDY SERVICES CÔTE D\'IVOIRE assure l\'importation, l\'exportation, le négoce international et la fourniture d\'équipements de pointe, de pièces détachées et de matériaux certifiés pour vos chantiers de BTP et de Forage.',
       highlights: [
@@ -145,15 +144,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                
-                {/* Badge Top Right */}
-                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-[#1A1A1A] font-bold text-xs px-3 py-1 rounded-full shadow border border-gray-200">
-                  {service.badge}
-                </div>
 
                 {/* Card Title inside image bottom */}
                 <div className="absolute bottom-4 left-4 right-4 text-white flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white shadow-lg flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-white shadow-lg flex items-center justify-center shrink-0 p-1 overflow-hidden">
                     {service.icon}
                   </div>
                   <div>
@@ -219,9 +213,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <span className="bg-[#2E9D62] text-white text-xs font-bold px-3 py-1 rounded-full uppercase mb-2 inline-block">
-                    {selectedService.badge}
-                  </span>
                   <h3 className="text-2xl sm:text-3xl font-black font-serif-heading">
                     {selectedService.title}
                   </h3>
