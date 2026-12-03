@@ -392,7 +392,7 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ onBack
 
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-serif-heading text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-serif-heading text-[#60A5FA] tracking-tight">
             Notre Galerie
           </h2>
           <p className="text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">

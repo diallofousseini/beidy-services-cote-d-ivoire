@@ -123,7 +123,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight font-serif-heading">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#2563EB] tracking-tight font-serif-heading">
             Nos Domaines d'Expertise
           </h2>
         </div>

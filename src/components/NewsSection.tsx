@@ -78,7 +78,7 @@ export const NewsSection: React.FC = () => {
         {/* Left-Aligned Header Title with Right-Aligned Carousel Control Buttons */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-serif-heading text-gray-900 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-serif-heading text-[#2563EB] tracking-tight">
               Nos derniers Actualites
             </h2>
           </div>

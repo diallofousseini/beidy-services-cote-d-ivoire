@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Logo } from './Logo';
-import { Phone, MessageSquare, Menu, X, ChevronRight, FileText, Briefcase } from 'lucide-react';
+import { Phone, MessageSquare, Menu, X, ChevronRight } from 'lucide-react';
 
 interface NavbarProps {
   onOpenQuoteModal: () => void;
@@ -98,8 +98,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal, onNavigate, cu
               className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2 group transform active:scale-95 cursor-pointer"
               id="nav-quote-cta"
             >
-              <FileText className="w-4 h-4 text-blue-200 group-hover:scale-110 transition-transform" />
-              <span>Demander un devis</span>
+              <MessageSquare className="w-4 h-4 text-blue-200 group-hover:scale-110 transition-transform" />
+              <span>Contact</span>
               <ChevronRight className="w-4 h-4 text-blue-200 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
@@ -120,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal, onNavigate, cu
               }}
               className="sm:hidden bg-[#2563EB] text-white text-xs font-bold px-3 py-2 rounded-md flex items-center gap-1 shadow cursor-pointer"
             >
-              Devis
+              Contact
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -169,8 +169,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal, onNavigate, cu
                 }}
                 className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 shadow cursor-pointer"
               >
-                <FileText className="w-5 h-5" />
-                <span>Demander un devis gratuit</span>
+                <MessageSquare className="w-5 h-5" />
+                <span>Contact</span>
               </a>
 
               <a

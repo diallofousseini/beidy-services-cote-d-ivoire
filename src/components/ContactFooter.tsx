@@ -75,7 +75,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ preFilledData }) =
           
           {/* Main Title */}
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 font-serif-heading tracking-tight">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#2563EB] font-serif-heading tracking-tight">
               Parlons de votre projet
             </h2>
           </div>

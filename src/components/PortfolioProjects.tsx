@@ -87,12 +87,9 @@ export const PortfolioProjects: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-10 gap-6">
           <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 font-serif-heading">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#2563EB] font-serif-heading">
               Nos Réalisations
             </h2>
-            <p className="text-gray-600 text-sm sm:text-base mt-2 max-w-2xl">
-              Découvrez quelques-uns de nos chantiers récents en BTP, forages d'eau et import-export réalisés avec rigueur et sécurité.
-            </p>
           </div>
 
           {/* Filter Tabs aligned on same row in right column */}
@@ -154,9 +151,6 @@ export const PortfolioProjects: React.FC = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold text-gray-800 shadow">
-                  {project.clientType}
-                </div>
                 <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center text-white text-xs font-semibold bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-lg">
                   <span className="flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-[#2E9D62]" />

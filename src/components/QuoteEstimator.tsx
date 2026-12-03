@@ -149,7 +149,7 @@ export const QuoteEstimator: React.FC<QuoteEstimatorProps> = ({ onPreFillContact
             <Calculator className="w-3.5 h-3.5" />
             <span>Transparence & Estimation Rapide</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 font-serif-heading">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#2563EB] font-serif-heading">
             Calculateur de Devis en Ligne
           </h2>
           <p className="text-gray-600 text-sm sm:text-base mt-2">
